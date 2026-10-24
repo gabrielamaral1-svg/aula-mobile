@@ -20,8 +20,8 @@ export default function Notas() {
 
   // Funções que os botões chamam. setNota guarda o novo valor E manda o
   // React desenhar a tela de novo. Só trocar a variável não faria nada.
-  function aumentarNota() {
-    setNota(nota + 0.5);
+ function aumentarNota() {
+    setNota(nota + 0.5); 
   }
 
   function alternarDetalhes() {

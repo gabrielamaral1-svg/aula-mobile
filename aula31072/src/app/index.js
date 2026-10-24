@@ -141,6 +141,24 @@ export default function Inicio() {
         </Link>
       </View>
 
+    <View style={styles.cartao}>
+        <Text style={styles.cartaoTitulo}>cep</Text>
+       
+        {/* href é o caminho do arquivo: notas.js vira "/notas" */}
+        <Link href="/cep" style={styles.link}>
+         ver aula
+        </Link>
+      </View>
+
+      <View style={styles.cartao}>
+        <Text style={styles.cartaoTitulo}>cnpj</Text>
+       
+        {/* href é o caminho do arquivo: notas.js vira "/notas" */}
+        <Link href="/cnpj" style={styles.link}>
+         ver aula
+        </Link>
+      </View>
+
 
 </ScrollView>
      
