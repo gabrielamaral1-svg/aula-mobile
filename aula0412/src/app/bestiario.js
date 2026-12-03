@@ -24,6 +24,16 @@ export default function Bestiario() {
   const [origemBicho, setOrigemBicho] = useState("");
   const [idEditando, setIdEditando] = useState(0);
 
+  function textoPerigo (compara) {
+  if (compara > 5) {
+    setPerigoBicho("");
+    } else if (compara < 1) {
+      setPerigoBicho("");
+      } else {
+    setPerigoBicho(compara);
+    }
+  }
+
   async function buscarBichos() {
     const resposta = await fetch(API_URL);
     const dados = await resposta.json();
@@ -31,6 +41,21 @@ export default function Bestiario() {
   }
 
   async function salvarBichos() {
+    if (nomeBicho == "") {
+  return;
+}
+if (habitatBicho == "") {  
+  return;
+}
+if (perigoBicho == "") {  
+  return;
+}
+if (poderBicho == "") {
+  return;
+}
+if (origemBicho == "") {
+  return;
+}
     if (idEditando === 0) {
       await fetch(API_URL, {
         method: "POST",
@@ -105,8 +130,9 @@ export default function Bestiario() {
       <TextInput
         style={styles.campo}
         value={perigoBicho}
-        onChangeText={setPerigoBicho}
-        placeholder="Qual o nível de perigo de 1 a 5?"
+        onChangeText={textoPerigo}
+        keyboardType="numeric"
+         placeholder="Qual o nivel de perigo de 1 a 5?"
       />
       <TextInput
         style={styles.campo}
