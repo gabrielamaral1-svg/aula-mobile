@@ -16,7 +16,7 @@ import * as SQLite from "expo-sqlite";
 const API_URL = "https://6aee56bda677fe0fc14fde44.mockapi.io/aula/garagem";
 
 export default function Bestiario() {
-  const [bicho, setBicho] = useState([]);
+  const [bichos, setBicho] = useState([]);
   const [nomeBicho, setNomeBicho] = useState("");
   const [habitatBicho, setHabitatBicho] = useState("");
   const [perigoBicho, setPerigoBicho] = useState("");
@@ -85,3 +85,132 @@ export default function Bestiario() {
   useEffect(() => {
     buscarBichos();
   }, []);
+
+   return (
+    <SafeAreaView style={styles.tela} edges={["bottom"]}>
+      <Stack.Screen options={{ title: "Meu Bestiario" }} />
+
+      <TextInput
+        style={styles.campo}
+        value={nomeBicho}
+        onChangeText={setNomeBicho}
+        placeholder="Nome da Criatura:"
+      />
+      <TextInput
+        style={styles.campo}
+        value={habitatBicho}
+        onChangeText={setHabitatBicho}
+        placeholder="Onde pode ser encontrado:"
+      />
+      <TextInput
+        style={styles.campo}
+        value={perigoBicho}
+        onChangeText={setPlacaCarro}
+        placeholder="Qual o nível de perigo de 1 a 5?"
+      />
+      <TextInput
+        style={styles.campo}
+        value={poderBicho}
+        onChangeText={setPoderBicho}
+        placeholder="Poder especial:"
+      />
+
+      <TextInput
+        style={styles.campo}
+        value={origemBicho}
+        onChangeText={setOrigemBicho}
+        placeholder="Qual conto/mitologia ele nasceu?"
+      />
+
+      <Button title="Salvar Criatura" onPress={salvarBichos} />
+
+      <FlatList
+        style={styles.lista}
+        data={bichos}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => (
+          <View style={styles.containerCard}>
+            <View style={styles.infoBicho}>
+              <Text style={styles.textoLabel}>
+                Nome: <Text style={styles.textoValor}>{item.nome}</Text>
+              </Text>
+              <Text style={styles.textoLabel}>
+                Habitat: <Text style={styles.textoValor}>{item.habitat}</Text>
+              </Text>
+              <Text style={styles.textoLabel}>
+                Perigo: <Text style={styles.textoValor}>{item.perigo}</Text>
+              </Text>
+              <Text style={styles.textoLabel}>
+                Poder: <Text style={styles.textoValor}>{item.poder}</Text>
+              </Text>
+              <Text style={styles.textoLabel}>
+                Origem: <Text style={styles.textoValor}>{item.origem}</Text>
+              </Text>
+            </View>
+
+            <View style={styles.botoesAcao}>
+              <Button title="🖊" onPress={() => editar(item)} />
+              <Button title="🗑️" color="#DC2626" onPress={() => excluir(item.id)} />
+            </View>
+          </View>
+        )}
+      />
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  tela: {
+    flex: 1,
+    backgroundColor: "#FFFFFF",
+    paddingHorizontal: 16,
+    paddingTop: 16,
+  },
+
+  campo: {
+    borderWidth: 1,
+    borderColor: "#D9DDE3",
+    borderRadius: 12,
+    padding: 12,
+    fontSize: 16,
+    color: "#111827",
+    marginBottom: 12,
+  },
+
+  lista: {
+    flex: 1,
+    marginTop: 16,
+  },
+
+  containerCard: {
+    flexDirection: "row",
+    backgroundColor: "#F1F3F6",
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+
+  infoCarro: {
+    flex: 1,
+  },
+
+  textoLabel: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: "#374151",
+    marginBottom: 2,
+  },
+
+  textoValor: {
+    fontWeight: "normal",
+    color: "#111827",
+  },
+
+  botoesAcao: {
+    flexDirection: "column",
+    gap: 8,
+    marginLeft: 12,
+  },
+});
