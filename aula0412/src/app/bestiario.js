@@ -13,7 +13,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Link, Stack } from "expo-router";
 import * as SQLite from "expo-sqlite";
 
-const API_URL = "https://6aee56bda677fe0fc14fde44.mockapi.io/aula/garagem";
+const API_URL = "https://6b10b23d1d9340df4e95e09d.mockapi.io/bichos";
 
 export default function Bestiario() {
   const [bichos, setBicho] = useState([]);
@@ -105,7 +105,7 @@ export default function Bestiario() {
       <TextInput
         style={styles.campo}
         value={perigoBicho}
-        onChangeText={setPlacaCarro}
+        onChangeText={setPerigoBicho}
         placeholder="Qual o nível de perigo de 1 a 5?"
       />
       <TextInput
