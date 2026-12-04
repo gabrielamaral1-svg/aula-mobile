@@ -111,44 +111,59 @@ if (origemBicho == "") {
     buscarBichos();
   }, []);
 
-   return (
+  return (
     <SafeAreaView style={styles.tela} edges={["bottom"]}>
-      <Stack.Screen options={{ title: "Meu Bestiario" }} />
+      {/* [Gemini - Visual] Cores do cabeçalho alinhadas ao tema escuro do index */}
+      <Stack.Screen
+        options={{
+          title: "Meu Bestiario",
+          headerStyle: { backgroundColor: "#0F1117" },
+          headerTintColor: "#F3F4F6",
+        }}
+      />
 
+      {/* [Gemini - Visual] Adicionado placeholderTextColor para manter leitura no fundo escuro */}
       <TextInput
         style={styles.campo}
         value={nomeBicho}
         onChangeText={setNomeBicho}
         placeholder="Nome da Criatura:"
+        placeholderTextColor="#9CA3AF" // [Gemini - Visual] Cor do placeholder no tema escuro
       />
       <TextInput
         style={styles.campo}
         value={habitatBicho}
         onChangeText={setHabitatBicho}
         placeholder="Onde pode ser encontrado:"
+        placeholderTextColor="#9CA3AF" // [Gemini - Visual] Cor do placeholder no tema escuro
       />
       <TextInput
         style={styles.campo}
         value={perigoBicho}
         onChangeText={textoPerigo}
         keyboardType="numeric"
-         placeholder="Qual o nivel de perigo de 1 a 5?"
+        placeholder="Qual o nivel de perigo de 1 a 5?"
+        placeholderTextColor="#9CA3AF" // [Gemini - Visual] Cor do placeholder no tema escuro
       />
       <TextInput
         style={styles.campo}
         value={poderBicho}
         onChangeText={setPoderBicho}
         placeholder="Poder especial:"
+        placeholderTextColor="#9CA3AF" // [Gemini - Visual] Cor do placeholder no tema escuro
       />
-
       <TextInput
         style={styles.campo}
         value={origemBicho}
         onChangeText={setOrigemBicho}
         placeholder="Qual conto/mitologia ele nasceu?"
+        placeholderTextColor="#9CA3AF" // [Gemini - Visual] Cor do placeholder no tema escuro
       />
 
-      <Button title="Salvar Criatura" onPress={salvarBichos} />
+      {/* [Gemini - Visual] Botão estilizado com Pressable (já importado) no mesmo dourado do index */}
+      <Pressable style={styles.botaoSalvar} onPress={salvarBichos}>
+        <Text style={styles.textoBotaoSalvar}>Salvar Criatura</Text>
+      </Pressable>
 
       <FlatList
         style={styles.lista}
@@ -175,7 +190,8 @@ if (origemBicho == "") {
             </View>
 
             <View style={styles.botoesAcao}>
-              <Button title="🖊" onPress={() => editar(item)} />
+              {/* [Gemini - Visual] Cor escura no botão editar */}
+              <Button title="🖊" color="#2A2F3E" onPress={() => editar(item)} /> 
               <Button title="🗑️" color="#DC2626" onPress={() => excluir(item.id)} />
             </View>
           </View>
@@ -185,22 +201,38 @@ if (origemBicho == "") {
   );
 }
 
+// [Gemini - Visual] StyleSheet atualizado para o tema escuro (grafite + dourado)
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#0F1117", // [Gemini - Visual] Fundo escuro igual ao index
     paddingHorizontal: 16,
     paddingTop: 16,
   },
 
   campo: {
+    backgroundColor: "#1A1D27", // [Gemini - Visual] Fundo escuro para os inputs
     borderWidth: 1,
-    borderColor: "#D9DDE3",
+    borderColor: "#2A2F3E", // [Gemini - Visual] Borda sutil escura
     borderRadius: 12,
     padding: 12,
+    fontSize: 15,
+    color: "#F3F4F6", // [Gemini - Visual] Texto claro digitado no input
+    marginBottom: 10,
+  },
+
+  botaoSalvar: { // [Gemini - Visual] Estilo do botão principal em dourado
+    backgroundColor: "#D4A359",
+    paddingVertical: 13,
+    borderRadius: 12,
+    alignItems: "center",
+    marginTop: 4,
+  },
+
+  textoBotaoSalvar: { // [Gemini - Visual] Texto escuro em negrito sobre o botão dourado
+    color: "#0F1117",
     fontSize: 16,
-    color: "#111827",
-    marginBottom: 12,
+    fontWeight: "bold",
   },
 
   lista: {
@@ -210,28 +242,31 @@ const styles = StyleSheet.create({
 
   containerCard: {
     flexDirection: "row",
-    backgroundColor: "#F1F3F6",
-    borderRadius: 12,
+    backgroundColor: "#1A1D27", // [Gemini - Visual] Cartão escuro igual ao index
+    borderWidth: 1, // [Gemini - Visual] Borda para destacar o card do fundo
+    borderColor: "#2A2F3E", // [Gemini - Visual] Cor da borda do card
+    borderRadius: 14,
     padding: 16,
     marginBottom: 12,
     alignItems: "center",
     justifyContent: "space-between",
   },
 
-  infoCarro: {
+  infoBicho: { // [Gemini - Visual] Renomeado de infoCarro para bater com styles.infoBicho usado no card
     flex: 1,
+    gap: 3, // [Gemini - Visual] Espaçamento entre as linhas de informação
   },
 
   textoLabel: {
     fontSize: 14,
     fontWeight: "bold",
-    color: "#374151",
+    color: "#D4A359", // [Gemini - Visual] Rótulos em dourado para dar destaque
     marginBottom: 2,
   },
 
   textoValor: {
     fontWeight: "normal",
-    color: "#111827",
+    color: "#F3F4F6", // [Gemini - Visual] Valores em branco suave para leitura confortável
   },
 
   botoesAcao: {
